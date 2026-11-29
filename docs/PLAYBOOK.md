@@ -596,6 +596,13 @@ written, checked, and posted or set aside) before you read the next one.
      insult to the person or his country.
    *Why:* the counter answers a laugh with a fact, wins the thread for the Indian readers watching, and gives the
    mocker nothing to argue with but a scoreboard.
+   **An insult with no claim can be countered too (owner, 2026-11-29: "Counter him. He is unable to defend us with
+   content so he is like that").** @KittyCat-qg4vd ran out of claims and fell back on "the Philippines is like India.
+   Beggar can't be a chooser 😂"; we logged no-reply, and the owner asked for a counter. When a pile-on account drops
+   to a bare insult, that is the point to make in the counter: say he brought no number this time, bring one new fact
+   that flips his word ("beggar" → India sent close to $4 billion to Sri Lanka in 2022; "beggars don't hand out 4
+   billion"), and stand up for anyone else he dragged in (the Philippines chose, and paid). Still list it for the
+   owner rather than countering on our own: the default for a bare insult stays no reply.
    **When the mockery uses faith (owner, 2026-11-18: "Counter attack pajeet and NDN too. He is joking about culture
    cow and lakshmi. Be careful").** @pajeetkumar1645 built his parody on a cow named Lakshmi, Vedic vimanas and the
    saffron flag. The counter never plays inside that part of the joke and never jokes back about any faith: it beats
