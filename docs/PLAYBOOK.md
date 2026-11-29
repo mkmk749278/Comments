@@ -603,6 +603,14 @@ written, checked, and posted or set aside) before you read the next one.
    that flips his word ("beggar" → India sent close to $4 billion to Sri Lanka in 2022; "beggars don't hand out 4
    billion"), and stand up for anyone else he dragged in (the Philippines chose, and paid). Still list it for the
    owner rather than countering on our own: the default for a bare insult stays no reply.
+   The owner called it "Exceptionally good. Keep it up with your creativity", so this is a second model to copy:
+   > @KittyCat-qg4vd Three laughing faces and not one number this time 😄 So let me bring one. When Sri Lanka ran out
+   > of money in 2022, India sent close to 4 billion dollars in food and financial help. Beggars don't hand out 4
+   > billion. And the Philippines did choose, they picked our missile and paid for it. Choosing is easy when you know
+   > what works.
+   What made it work: his own empty move counted in the first line; one fact from a new field (aid, not weapons) that
+   turns his exact word around; his phrase played back ("can't be a chooser" → "did choose"); a third country he
+   insulted defended without a sermon; a short last line a reader can repeat.
    **When the mockery uses faith (owner, 2026-11-18: "Counter attack pajeet and NDN too. He is joking about culture
    cow and lakshmi. Be careful").** @pajeetkumar1645 built his parody on a cow named Lakshmi, Vedic vimanas and the
    saffron flag. The counter never plays inside that part of the joke and never jokes back about any faith: it beats
