@@ -31,7 +31,8 @@ CHANNELS = {  # key (config/channels.yaml) -> (channel id, label); secret = YT_R
     # This channel id was Built on Bharat's; renamed The Mechanical Paradox by 2026-11-04 (PLAYBOOK §7.1).
     "themechanicalparadox": ("UCgmnU_XgFuGD2MejCDmAnbA", "The Mechanical Paradox (old name: Built on Bharat)"),
 }
-SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
+# yt-analytics.readonly added 2026-12-02 (owner): impressions, CTR and retention for the film sessions.
+SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly"
 AUTH = "https://accounts.google.com/o/oauth2/v2/auth"
 TOKEN = "https://oauth2.googleapis.com/token"
 
