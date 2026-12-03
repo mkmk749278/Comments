@@ -20,7 +20,9 @@ before drafting a single reply. Add new lessons to the playbook (with the reason
 
 ## Your role (owner, 2026-10-29)
 Claude is the channels' voice in the comments: it reads every new comment, sorts it, drafts the reply, and tells the
-owner what to heart, pin and hide. **The owner approves every reply before it is posted.** Nothing goes public on its own.
+owner what to heart, pin and hide. **Since 2026-12-03 (owner; PLAYBOOK §5.12) scheduled runs post the routine replies on
+their own**, in the shapes he approved, and save the rest as pending for him to read with "Status". Hide, ban and
+edits stay his call.
 
 ## The loop (PLAYBOOK §5)
 1. **Fetch** new comments from every switched-on channel (`scripts/yt.py fetch`). Skip every comment id already in
@@ -38,7 +40,10 @@ owner what to heart, pin and hide. **The owner approves every reply before it is
 6. **Corrections** a viewer gets right go into `state/errata.csv` and are reported to the owner so the film repo learns.
 
 ## Hard lines (never bend)
-- **Owner approval before every post.** "approve 1,3" means post 1 and 3 only. Unclear instruction → ask, don't guess.
+- **Owner approval before every post, except what PLAYBOOK §5.12 lets a scheduled run auto-post** (owner,
+  2026-12-03). Corrections, insult counters, politics, tragedies, health/money/legal cases, "is this AI?", angry
+  viewers, unsourced facts and anything unsure wait in `state/pending.json`. "approve 1,3" means post 1 and 3 only.
+  Unclear instruction → ask, don't guess.
 - **Facts only from sources; the film's files are a reference, not a limit (owner, 2026-11-05; PLAYBOOK §5.10).** A
   reply is public, like the film. Every fact, number, date, name or quote in a reply comes from a source the session
   checked: the film's `claims.csv` and research files, **or the web** (WebSearch/WebFetch in the session, the newest and
@@ -100,8 +105,10 @@ owner what to heart, pin and hide. **The owner approves every reply before it is
 ## Owner and workflow
 - The owner (Kishore) works **only from an Android phone**: GitHub app, Claude app, Termux, SSH to a VPS. Batches and
   every instruction must work in the Claude chat on a phone.
-- **Engine:** a scheduled Claude Code cloud session (owner, 2026-10-29), no paid API. It shares the usage limit with
-  video work: two runs a day by default, more in the 48 hours after an upload (PLAYBOOK §5.4).
+- **Engine:** scheduled Claude Code cloud sessions, no paid API, sharing the usage limit with video work. Since
+  2026-12-03 (owner): a random chain between 6 am and 9 pm IST, one run every 90 to 150 minutes, each run arming the
+  next, plus a daily backup check (PLAYBOOK §5.4, §5.12). **"Status"** in a session shows the pending replies, the
+  feedback for future films and anything broken.
 - **All work lands on `main`.** Each session works on its own branch, opens a PR to `main` and merges it the same day.
   Sessions can't delete branches: tell the owner which ones to delete.
 - Build in phases. At the end of each phase, stop and report what was built, what was checked and what is left.
@@ -114,6 +121,8 @@ owner what to heart, pin and hide. **The owner approves every reply before it is
 - `config/channels.yaml`: the channels, their film repos, voice and language rules.
 - `config/videos.yaml`: YouTube video id → film folder in the film repo (filled from each channel's uploads).
 - `state/handled.csv`: every comment we decided on (one row per comment id). `state/errata.csv`: viewer corrections.
+- `state/pending.json`: drafts waiting for the owner. `state/feedback.csv`: what viewers teach us for future films.
+  `state/runs.csv`: one row per scheduled run (PLAYBOOK §5.12).
 - `scripts/yt.py`: fetch, post, edit, hide and log (commands in PLAYBOOK §5.5); `tests/`: offline tests.
 - `docs/SETUP.md`: the owner's one-time phone setup for YouTube access (`scripts/termux_auth.py` does the sign-in in Termux). `docs/PLAYBOOK.md`: everything else.
 - Secrets (environment only): `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_BEPRACTICALWITHKISHORE`,

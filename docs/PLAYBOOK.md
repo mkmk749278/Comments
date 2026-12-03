@@ -465,7 +465,9 @@ left unposted and stays in the next batch once, then is logged as skipped.
 - Read it aloud in your head as the narrator: warm, short, human. Not a teacher, not a press release.
 
 ### 5.4 Cadence
-- **Normal:** two runs a day, around 1 pm and 9 pm IST (the evening run catches the 6:30–10:30 pm viewing wave). The
+- **Since 2026-12-03 (§5.12):** a random chain between 6 am and 9 pm IST, one run every 90 to 150 minutes, plus a
+  daily backup check. The lines below are the earlier cadence, kept as history.
+- **Normal (until 2026-12-03):** two runs a day, around 1 pm and 9 pm IST (the evening run catches the 6:30–10:30 pm viewing wave). The
   scheduled task (owner, 2026-10-29) fires at 12:47 and 21:41 IST, each in a fresh cloud session that runs §5.1 and
   brings the batch to the owner in that session's chat. Off-minute times dodge the busy top of the hour.
 - **Launch window (first 48 hours after an upload):** extra runs at about 1, 3 and 8 hours after the video goes public.
@@ -682,6 +684,76 @@ at a time means he is manually not giving replies."
   *Why:* the owner reads and approves every reply himself, and the replies should arrive the way his own would, one at
   a time. Four replies stamped in the same second look automated and make viewers doubt the person behind them. A
   false denial, once caught, would cost far more trust than the timing ever could (§2.3a).
+
+### 5.12 Scheduled runs post on their own; risky ones wait for "Status" (owner, 2026-12-03)
+"Now we do schedule auto replies… If anything is waiting my approval keep that as pending when I manually open session
+and ask Status. They give show the pending replies and any useful information or feedback from replies for our future
+films." On who approves: "Auto post mostly, as much as we approved till now. You do automatically, get knowledge on
+this with feedback of posting." On timing: 6 am to 9 pm IST only, and not a fixed two hours ("seems too robotic"); he
+chose the random chain.
+*Why:* about 280 replies have been approved since 2026-10-29, and the owner's corrections are written into §2 to §5.
+The routine shapes are settled, so waiting for him only delays replies. The cases he still shapes himself, or that can
+hurt the channel in public, keep waiting for him.
+
+**Auto-post (no approval needed), when every check in §5.3 passes and every fact has a source:**
+plain praise and thanks, jokes, questions answered from the film or the web, experts, strategists, good-faith
+sceptics and cynics, personal stories that need no advice, Telugu and Tenglish replies, and one roast per thread for
+plain mockery of India with one sourced fact (§2.6). Subscribe invitations follow §2.5 as before.
+
+**Pending (drafted, saved, waits for the owner):**
+- a correction where the viewer may be right (type C), and every new `state/errata.csv` row;
+- a counter to an insult on Indians, a counter to a bare insult or emoji comeback, any reply to a comeback under our
+  roast, and anything that plays near faith (§2.6, §5.9);
+- politics, geopolitics, a border, or a named leader (§2.7);
+- a tragedy, or a health, money or legal case of the viewer's own;
+- "is this AI?", "who writes these?", or anything about how replies are made (§2.3a);
+- a viewer angry at us or at one of our replies, a complaint about the channel, an offer (collab, business, media,
+  contact details);
+- a fact that could not be sourced, a reply over ~80 words, and anything the session is unsure about.
+  Unsure means pending.
+
+**Never automatic, as before:** hide, ban, publishing a held comment, and editing a posted reply. These go on the
+owner's list in `state/pending.json` with `"action": "hide"` (etc.) and a reason. Heart and pin stay a Studio list.
+
+**Files:**
+- `state/pending.json`: a list of `{comment_id, thread_id, channel, video_id, author, type, language, text,
+  comment_text, video_title, why_pending, drafted_at, action}` (`action` is `reply` unless it says hide or edit).
+  `fetch` leaves these ids out, so later runs don't draft them twice. No viewer profiles here: the repo is public.
+- `state/feedback.csv`: things viewers teach us for future films (`kind`: idea, request, complaint, praise-pattern,
+  confusion, correction) and how our replies landed (`kind`: landed: a like, an answer, silence after 48 hours). A
+  correction also goes in `state/errata.csv` (§6).
+- `state/runs.csv`: one row per run (counts, next run in IST). Status and the backup check read it.
+
+**A scheduled run (the trigger prompt points here):**
+1. Fresh session. If the repo isn't checked out, clone `mkmk749278/Comments`. Read `CLAUDE.md` and this playbook,
+   pull `main`, make a branch. Note the IST time.
+2. `whoami`; on any BAD key, post nothing on that channel and record it in `runs.csv`.
+3. `fetch`, then §5.9 comment by comment. Auto-post the allowed kind (one-item `yt.py post` files, which keep the 5
+   minute and 2 to 6 minute rules of §5.11). Save the rest to `pending.json`. Log every no-reply. At most 12 posts a
+   run; anything past 12 is left unlogged for the next run.
+4. Read how our replies of the last 2 days landed (likes on our replies, viewers' answers) and note what's useful in
+   `feedback.csv`.
+5. Add a `runs.csv` row, commit, PR to `main`, merge.
+6. **Arm the next run.** Pick a random time 90 to 150 minutes from now, at a random minute. If that falls after
+   9:00 pm IST, pick a random time between 6:00 and 7:00 am IST tomorrow instead. Create a one-shot scheduled task
+   named `Comments run` (`run_once_at` with `[Asia/Kolkata]`, a fresh session on fire, push notifications on), using
+   the same prompt. First check `list_triggers`: if an enabled `Comments run` is already waiting, don't add another.
+7. End with a short summary: counts, and how many wait for the owner. A run with nothing new ends in two lines.
+
+**The backup check** (a daily scheduled task, `Comments chain check`, 7:13 am and 2:13 pm IST): if `list_triggers`
+shows an enabled `Comments run` still waiting, or `runs.csv` has a run in the last 3 hours, stop quietly. Otherwise
+do a scheduled run (which re-arms the chain) and note `chain restarted` in `runs.csv`. *Why:* one failed run would
+otherwise stop the chain until someone noticed.
+
+**"Status" (the owner opens a session and asks):** pull `main`, then show on the phone:
+1. Pending replies, numbered: video, @name, the comment trimmed, why it waits, the draft. Then pending hides or edits.
+2. Since the last Status: runs done, replies auto-posted (by video), comments left as no-reply.
+3. Feedback for future films from `feedback.csv`, and any new errata.
+4. How replies landed: what got likes or answers, and anything that went badly.
+5. Anything broken: a failed run, a BAD key, the chain restarted.
+Then the owner answers as in §5.2 (`approve 1,3`, `2: <new text>`, `skip 2`, `hide 4`). Post the approved ones with
+`yt.py post` (the §5.11 pace holds), log them, and drop every decided id from `pending.json`. Something still pending
+after 3 days is listed first, marked old.
 
 ## 6. Corrections (errata)
 1. Check the viewer's claim against the film's sources and a fresh source if needed. Never agree or disagree from

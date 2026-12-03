@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CHANNELS = ROOT / "config" / "channels.yaml"
 VIDEOS = ROOT / "config" / "videos.yaml"
 HANDLED = ROOT / "state" / "handled.csv"
+PENDING = ROOT / "state" / "pending.json"  # drafts waiting for the owner (PLAYBOOK §5.12)
 RUNS = ROOT / "runs"
 API = "https://www.googleapis.com/youtube/v3/"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -76,6 +77,13 @@ def save_videos(videos: dict) -> None:
 def handled_rows() -> list[dict]:
     with HANDLED.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
+
+
+def pending_ids() -> set[str]:
+    """Comment ids drafted by a scheduled run and waiting for the owner's word: fetch leaves them out."""
+    if not PENDING.exists():
+        return set()
+    return {p["comment_id"] for p in json.loads(PENDING.read_text() or "[]")}
 
 
 def append_handled(row: dict) -> None:
@@ -335,7 +343,7 @@ def viewer_profiles(history: list[dict], subs: set[str] | None) -> dict[str, dic
 
 def cmd_fetch(args) -> int:
     rows = handled_rows()
-    done = {r["comment_id"] for r in rows}
+    done = {r["comment_id"] for r in rows} | pending_ids()
     since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=args.days)
     lookback = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=REPLY_LOOKBACK_DAYS)
     videos, chans = load_videos(), load_channels()
