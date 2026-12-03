@@ -73,7 +73,8 @@ class FakeApi:
 class YtTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        self.orig = {k: getattr(yt, k) for k in ("HANDLED", "RUNS", "http_json", "sleep")}
+        self.orig = {k: getattr(yt, k) for k in ("HANDLED", "RUNS", "http_json", "sleep", "PENDING")}
+        yt.PENDING = self.tmp / "pending.json"
         self.slept = []
         yt.sleep = self.slept.append
         yt.HANDLED = self.tmp / "handled.csv"
@@ -128,6 +129,10 @@ class YtTest(unittest.TestCase):
         self.assertEqual((row["action"], row["reply_id"]), ("replied", "reply_t1"))
         self.assertIn("thread=t1", row["note"])
         self.assertNotIn("r1", {i["id"] for i in self.fetched()})
+
+    def test_fetch_leaves_out_pending_drafts(self):
+        yt.PENDING.write_text(json.dumps([{"comment_id": "t3", "text": "waiting for the owner"}]))
+        self.assertNotIn("t3", {i["id"] for i in self.fetched()})
 
     def approved(self, *ids):
         f = self.tmp / "approved.json"
