@@ -465,6 +465,9 @@ left unposted and stays in the next batch once, then is logged as skipped.
 - Read it aloud in your head as the narrator: warm, short, human. Not a teacher, not a press release.
 
 ### 5.4 Cadence
+- **Schedule off (owner, 2026-12-03, later the same day: "I disabled schedule").** No `Comments run` chain is armed;
+  replies go up only when the owner opens a session and says "Post replies" (§5.9, the §5.11 pace still holds). Don't
+  re-arm the chain or the backup check until he switches it back on. The §5.12 rules stay written for when he does.
 - **Since 2026-12-03 (§5.12):** a random chain between 6 am and 9 pm IST, one run every 90 to 150 minutes, plus a
   daily backup check. The lines below are the earlier cadence, kept as history.
 - **Normal (until 2026-12-03):** two runs a day, around 1 pm and 9 pm IST (the evening run catches the 6:30–10:30 pm viewing wave). The
