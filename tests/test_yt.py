@@ -29,6 +29,7 @@ def thread(tid, text, replies=(), total=None):
 class FakeApi:
     def __init__(self):
         self.calls = []
+        self.published = "2000-01-01T00:00:00Z"  # what a live comments?id= lookup reports (comment age)
 
     def __call__(self, url, *, data=None, form=None, token=None, method=None):
         self.calls.append((url, data, method))
@@ -48,6 +49,10 @@ class FakeApi:
                 thread("t2", "Old one we already handled"),
                 thread("t3", "Long thread", [comment("r3a", "first")], total=2),
             ]}
+        if path == "comments" and method is None and "id" in p:
+            c = comment(p["id"], "looked up")
+            c["snippet"]["publishedAt"] = self.published
+            return {"items": [c]}
         if path == "comments" and method is None:
             # comments.list replies carry no videoId
             items = [comment("r3a", "first"), comment("r3b", "second")]
@@ -68,7 +73,9 @@ class FakeApi:
 class YtTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        self.orig = {k: getattr(yt, k) for k in ("HANDLED", "RUNS", "http_json")}
+        self.orig = {k: getattr(yt, k) for k in ("HANDLED", "RUNS", "http_json", "sleep")}
+        self.slept = []
+        yt.sleep = self.slept.append
         yt.HANDLED = self.tmp / "handled.csv"
         shutil.copy(self.orig["HANDLED"], yt.HANDLED)
         yt.RUNS = self.tmp / "runs"
@@ -121,6 +128,31 @@ class YtTest(unittest.TestCase):
         self.assertEqual((row["action"], row["reply_id"]), ("replied", "reply_t1"))
         self.assertIn("thread=t1", row["note"])
         self.assertNotIn("r1", {i["id"] for i in self.fetched()})
+
+    def approved(self, *ids):
+        f = self.tmp / "approved.json"
+        f.write_text(json.dumps([{"comment_id": i, "thread_id": i, "channel": "themechanicalparadox",
+                                  "author": "@viewer", "type": "A", "language": "en", "text": f"Reply to {i}."}
+                                 for i in ids]))
+        return str(f)
+
+    def test_post_leaves_comments_under_5_minutes_for_the_next_run(self):
+        self.api.published = yt.now_iso()  # posted just now
+        self.assertEqual(yt.main(["post", self.approved("t1"), "--confirm"]), 0)
+        self.assertFalse([c for c in self.api.calls if c[2] == "POST"])
+        self.assertNotIn("t1", {r["comment_id"] for r in yt.handled_rows()})  # not logged: next fetch brings it back
+
+    def test_post_waits_a_random_gap_between_replies(self):
+        yt.append_handled({"comment_id": "x0", "channel": "themechanicalparadox", "action": "replied"})  # just now
+        self.assertEqual(yt.main(["post", self.approved("t1", "t3"), "--confirm"]), 0)
+        self.assertEqual(len([c for c in self.api.calls if c[2] == "POST"]), 2)
+        self.assertEqual(len(self.slept), 2)  # after the last logged reply, then between t1 and t3
+        self.assertTrue(all(0 < s <= 6 * 60 for s in self.slept))
+        self.assertGreaterEqual(self.slept[-1], 2 * 60 - 5)  # t3 waited at least ~2 min after t1
+
+    def test_post_gap_zero_posts_without_waiting(self):
+        self.assertEqual(yt.main(["post", self.approved("t1", "t3"), "--confirm", "--gap", "0"]), 0)
+        self.assertEqual(self.slept, [])
 
     def test_edit_needs_confirm_and_only_our_logged_replies(self):
         yt.append_handled({"comment_id": "r1", "channel": "themechanicalparadox", "action": "replied", "reply_id": "rep1",

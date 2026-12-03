@@ -5,7 +5,8 @@ Subcommands:
   whoami                 check each channel's OAuth token signs in as the right channel
   videos                 add new uploads to config/videos.yaml (film: null until mapped)
   fetch                  write new comments (not yet in state/handled.csv) to runs/<stamp>/new.json
-  post FILE --confirm    post owner-approved replies from FILE, log them
+  post FILE --confirm    post owner-approved replies from FILE, log them; skips comments under 5 min old and
+                         waits a random 2-6 min between replies (PLAYBOOK §5.11)
   edit --channel C --reply ID --text T --confirm
                          replace the text of one of our posted replies (owner-approved), note it in the log
   hide --channel C --comment ID [--ban] --confirm
@@ -23,8 +24,10 @@ import csv
 import datetime as dt
 import json
 import os
+import random
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -45,6 +48,10 @@ VIDEOS_HEADER = ("# YouTube video id -> film folder in the channel's film repo (
                  "# `scripts/yt.py videos` adds new uploads with film: null; the session maps them by title.\n")
 EPOCH = dt.datetime(2005, 1, 1, tzinfo=dt.timezone.utc)  # before YouTube: page every thread
 REPLY_LOOKBACK_DAYS = 14  # threads we replied to in this window are re-read for answers to us
+# Replies go up like a person working through comments on a phone (owner, 2026-12-03; PLAYBOOK §5.11):
+MIN_COMMENT_AGE = dt.timedelta(minutes=5)  # never answer a comment younger than this; it waits for the next run
+GAP_MINUTES = (2.0, 6.0)  # a fresh random gap between any two of our replies, across runs and channels
+sleep = time.sleep  # swapped out in tests
 
 
 class ApiError(RuntimeError):
@@ -75,7 +82,7 @@ def append_handled(row: dict) -> None:
     row = {k: row.get(k, "") for k in HANDLED_FIELDS}
     row["decided_at"] = row["decided_at"] or now_iso()
     with HANDLED.open("a", newline="", encoding="utf-8") as f:
-        csv.DictWriter(f, fieldnames=HANDLED_FIELDS).writerow(row)
+        csv.DictWriter(f, fieldnames=HANDLED_FIELDS, lineterminator="\n").writerow(row)
 
 
 def now_iso() -> str:
@@ -385,8 +392,12 @@ def cmd_post(args) -> int:
         print("Refusing to post without --confirm (only owner-approved replies go up).", file=sys.stderr)
         return 2
     approved = json.loads(Path(args.file).read_text())
-    replied = {r["comment_id"] for r in handled_rows() if r["action"] == "replied"}
-    signed, bad = {}, 0
+    rows = handled_rows()
+    replied = {r["comment_id"] for r in rows if r["action"] == "replied"}
+    last = max((parse_time(r["decided_at"]) for r in rows if r["action"] == "replied" and r["decided_at"]),
+               default=None)
+    lo, hi = parse_gap(args.gap)
+    signed, bad, waiting = {}, 0, 0
     for a in approved:
         if a["comment_id"] in replied:
             print(f"skip {a['comment_id']}: already replied")
@@ -404,6 +415,18 @@ def cmd_post(args) -> int:
         key = a["channel"]
         try:
             signed[key] = signed.get(key) or Client(key)
+            age = comment_age(signed[key], a["comment_id"])
+            if age is not None and age < MIN_COMMENT_AGE:
+                print(f"wait {a['comment_id']}: only {age.total_seconds() / 60:.0f} min old, left for the next run "
+                      "(nothing posted, nothing logged)")
+                waiting += 1
+                continue
+            if last is not None and hi > 0:
+                gap = dt.timedelta(minutes=random.uniform(lo, hi))
+                due = last + gap - dt.datetime.now(dt.timezone.utc)
+                if due.total_seconds() > 0:
+                    print(f"pause {due.total_seconds() / 60:.1f} min before {a['comment_id']}", flush=True)
+                    sleep(due.total_seconds())
             r = signed[key].post("comments", {"snippet": {"parentId": a["thread_id"], "textOriginal": text}},
                                  part="snippet")
         except ApiError as e:
@@ -412,8 +435,28 @@ def cmd_post(args) -> int:
             continue
         append_handled({**{k: a.get(k, "") for k in HANDLED_FIELDS}, "action": "replied", "reply_id": r["id"],
                         "decided_at": "", "note": f"thread={a['thread_id']} {a.get('note', '')}".strip()})
-        print(f"posted {a['comment_id']} → reply {r['id']}")
+        last = dt.datetime.now(dt.timezone.utc)
+        print(f"posted {a['comment_id']} → reply {r['id']}", flush=True)
+    if waiting:
+        print(f"{waiting} comment(s) under {MIN_COMMENT_AGE.seconds // 60} min old left for the next run")
     return 1 if bad else 0
+
+
+def parse_gap(spec: str) -> tuple[float, float]:
+    """'2-6' → (2.0, 6.0) minutes; '0' turns the gap off (tests, or the owner's explicit say-so)."""
+    lo, _, hi = spec.partition("-")
+    lo, hi = float(lo), float(hi or lo)
+    if lo < 0 or hi < lo:
+        raise ApiError(f"bad --gap {spec!r}: use MIN-MAX minutes, e.g. 2-6")
+    return lo, hi
+
+
+def comment_age(c: Client, comment_id: str) -> dt.timedelta | None:
+    """How old the comment is now, read live from YouTube (1 quota unit). None if YouTube doesn't return it."""
+    items = c.get("comments", part="snippet", id=comment_id).get("items", [])
+    if not items:
+        return None
+    return dt.datetime.now(dt.timezone.utc) - parse_time(items[0]["snippet"]["publishedAt"])
 
 
 def cmd_edit(args) -> int:
@@ -483,6 +526,8 @@ def main(argv=None) -> int:
     s.add_argument("--days", type=float, default=7, help="how far back to page for new threads (default 7)")
     s.set_defaults(fn=cmd_fetch)
     s = sub.add_parser("post"); s.add_argument("file"); s.add_argument("--confirm", action="store_true")
+    s.add_argument("--gap", default=f"{GAP_MINUTES[0]:g}-{GAP_MINUTES[1]:g}",
+                   help="random minutes between our replies, MIN-MAX (default %(default)s; 0 = none)")
     s.set_defaults(fn=cmd_post)
     s = sub.add_parser("edit")
     for a in ("--channel", "--reply", "--text"):
