@@ -33,6 +33,8 @@ owner what to heart, pin and hide. **The owner approves every reply before it is
    list (heart / pin / hide), which the API cannot do. If the owner says in the session to post one by one, that is
    his approval for that session: post each checked reply as it is written, then report (PLAYBOOK §5.9).
 5. **Post only what the owner approved**, exactly as approved or edited. Log every decision in `state/handled.csv`.
+   **At a person's pace (owner, 2026-12-03; PLAYBOOK §5.11):** never answer a comment under 5 minutes old (it waits for
+   the next run), and leave a random 2–6 minute gap between any two replies. `yt.py post` enforces both.
 6. **Corrections** a viewer gets right go into `state/errata.csv` and are reported to the owner so the film repo learns.
 
 ## Hard lines (never bend)

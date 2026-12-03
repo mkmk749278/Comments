@@ -478,7 +478,7 @@ left unposted and stays in the next batch once, then is logged as skipped.
 | Check access | `python3 scripts/yt.py whoami` | `OK` per channel when its token signs in as the right channel. |
 | New uploads | `python3 scripts/yt.py videos` | Adds new video ids to `config/videos.yaml` with `film: null` (public feed, latest 15; `--api` lists every upload). Map each to its film folder by title before drafting. |
 | Fetch | `python3 scripts/yt.py fetch` | Writes `runs/<stamp>/new.json` (gitignored): new comments and replies not in `state/handled.csv`, our own excluded, YouTube's held-for-review queue flagged `held: true`, plus new answers under threads we replied to in the last 14 days. Each comment carries `our_last_reply` (when the channel last replied in that thread, also by hand in Studio) and `after_our_reply`. `--days` sets how far back to page (default 7). |
-| Post | `python3 scripts/yt.py post approved.json --confirm` | Only after the owner's approval. JSON list of `{comment_id, thread_id, channel, video_id, author, type, language, text}`. Replies go under the thread (YouTube has one level of replies); to answer a reply, start the text with `@their-handle`. Already-replied ids are skipped, so a re-run never double-posts. |
+| Post | `python3 scripts/yt.py post approved.json --confirm` | Only after the owner's approval. Skips a comment under 5 minutes old and waits a random 2–6 minutes since our last reply before each post (§5.11), so a file of several replies can run past 10 minutes: run it in the background. JSON list of `{comment_id, thread_id, channel, video_id, author, type, language, text}`. Replies go under the thread (YouTube has one level of replies); to answer a reply, start the text with `@their-handle`. Already-replied ids are skipped, so a re-run never double-posts. |
 | Edit | `python3 scripts/yt.py edit --channel C --reply REPLY_ID --text "…" --confirm` | Replaces the text of one of our logged replies (the `reply_id` in `state/handled.csv`) after the owner approves the new text; adds `edited <time>` to that row's note. |
 | Hide | `python3 scripts/yt.py hide --channel C --comment ID [--ban] --confirm` | Rejects the comment (gone from public view). `--ban` also hides the author from the channel. Owner's call only. |
 | Log | `python3 scripts/yt.py record --channel C --comment ID --action skipped\|heart\|pin\|heart+pin\|held\|no-reply` | Every comment in a batch gets a row, posted or not. |
@@ -624,7 +624,8 @@ written, checked, and posted or set aside) before you read the next one.
    (§5.10) for what would make this reply better or newer, and only then write.
 6. **Decide and act.** Reply, or no reply with a reason (held, politics, slur, comeback, viewer-to-viewer). With the
    owner's go-ahead to post one by one, post it now (`yt.py post` with a one-item file) and log the claims rows in
-   the note.
+   the note. `post` waits out the random gap since the last reply and leaves a comment under 5 minutes old for the
+   next run (§5.11); keep drafting the next comment while it waits.
 
 **After the last comment:** read all the replies together once, only to check that no two share a fact, shape or
 joke (rewrite the later one if they do); count them (§5.8); log every no-reply; then send the owner the report and the
@@ -663,6 +664,24 @@ didn't cover (a news event, a parts list, a minister's remark). The sourcing rul
   14 Oct 2026) answered a viewer the film couldn't; 11 crore toilets (newsonair, Nov 2025) for a toilet jab; Astra
   fired from a Tejas (PIB, Mar 2025) for a parts-list expert; the July 2025 answer in Parliament on APIs for "most
   are made in India now".
+
+### 5.11 Replies go up at a person's pace (owner, 2026-12-03)
+"Audience [should not] think we are posting comments with API. Don't reply new comment if comment age is within 5 mins
+while we posting replies… different times for different replies with some delay each. Some might think all replies came
+at a time means he is manually not giving replies."
+- **No reply to a comment under 5 minutes old.** Nobody answers that fast by hand. `yt.py post` reads the comment's
+  time live from YouTube just before posting; if it is younger than 5 minutes it posts nothing, logs nothing, and the
+  next run's `fetch` brings it back. Draft it again then (the thread may have moved on).
+- **A random gap of 2 to 6 minutes between any two of our replies** (owner chose 2–6, 2026-12-03). `yt.py post` takes
+  the time of our last logged reply from `state/handled.csv`, on any channel and in any run, and waits until a fresh
+  random gap has passed, so four replies never land in the same minute as they did at 07:49 UTC on 2026-12-03.
+  `--gap 0` turns it off: only on the owner's word in that session.
+- **The batch report gives the times** each reply went up, and lists any comment left for the next run as too fresh.
+- **Unchanged:** every reply is still Kishore's, approved by him before it goes up (§5.9). This rule only sets the
+  pace. If a viewer asks straight out "is this AI?" or "who writes these?", the honest answer in §2.3a still applies.
+  *Why:* the owner reads and approves every reply himself, and the replies should arrive the way his own would, one at
+  a time. Four replies stamped in the same second look automated and make viewers doubt the person behind them. A
+  false denial, once caught, would cost far more trust than the timing ever could (§2.3a).
 
 ## 6. Corrections (errata)
 1. Check the viewer's claim against the film's sources and a fresh source if needed. Never agree or disagree from
