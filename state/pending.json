@@ -13,5 +13,50 @@
     "why_pending": "true duplicate of a comment we answered; hide is the owner's call (§5.9, 2026-11-05)",
     "drafted_at": "2026-12-04T03:00:00Z",
     "action": "hide"
+  },
+  {
+    "comment_id": "UgwKz6BLlb5lKatdsS54AaABAg.Adxemp4mej6AdzVmskB2JH",
+    "thread_id": "UgwKz6BLlb5lKatdsS54AaABAg",
+    "channel": "bepracticalwithkishore",
+    "video_id": "O60v1exhwhE",
+    "author": "@panli-z4m",
+    "type": "Duplicate",
+    "language": "en",
+    "text": "",
+    "comment_text": "Generic drugs should indeed be viewed in two categories... (exact repeat of his 05:49 comment (answered 2026-12-04 evening))",
+    "video_title": "Why India’s Medicines Rely on China (The API Paradox)",
+    "why_pending": "true duplicate of a comment we answered; hide is the owner's call (§5.9, 2026-11-05)",
+    "drafted_at": "2026-12-04T14:50:00Z",
+    "action": "hide"
+  },
+  {
+    "comment_id": "UgwKz6BLlb5lKatdsS54AaABAg.Adxemp4mej6AdzVtPAsjVh",
+    "thread_id": "UgwKz6BLlb5lKatdsS54AaABAg",
+    "channel": "bepracticalwithkishore",
+    "video_id": "O60v1exhwhE",
+    "author": "@panli-z4m",
+    "type": "Duplicate",
+    "language": "en",
+    "text": "",
+    "comment_text": "Generic drugs should indeed be viewed in two categories... (first half of the same long text again (answered 2026-12-04 evening))",
+    "video_title": "Why India’s Medicines Rely on China (The API Paradox)",
+    "why_pending": "true duplicate of a comment we answered; hide is the owner's call (§5.9, 2026-11-05)",
+    "drafted_at": "2026-12-04T14:50:00Z",
+    "action": "hide"
+  },
+  {
+    "comment_id": "UgwKz6BLlb5lKatdsS54AaABAg.Adxemp4mej6AdzVwV4bSDi",
+    "thread_id": "UgwKz6BLlb5lKatdsS54AaABAg",
+    "channel": "bepracticalwithkishore",
+    "video_id": "O60v1exhwhE",
+    "author": "@panli-z4m",
+    "type": "Duplicate",
+    "language": "en",
+    "text": "",
+    "comment_text": "Generic drugs should indeed be viewed in two categories... (second half of the same long text again (answered 2026-12-04 evening))",
+    "video_title": "Why India’s Medicines Rely on China (The API Paradox)",
+    "why_pending": "true duplicate of a comment we answered; hide is the owner's call (§5.9, 2026-11-05)",
+    "drafted_at": "2026-12-04T14:50:00Z",
+    "action": "hide"
   }
 ]
