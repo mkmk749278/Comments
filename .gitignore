@@ -8,3 +8,6 @@ token*.json
 .venv/
 __pycache__/
 runs/
+# Opportunity Radar copies and the rclone cache (scripts/radar.sh)
+radar/
+.cache/

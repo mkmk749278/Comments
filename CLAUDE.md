@@ -105,6 +105,7 @@ edits stay his call.
   "Incredible!", no "man/bro/yaar".
 
 ## Owner and workflow
+- **Read the Opportunity Radar at the start of every session** (owner, 12 DEC 2026: grow every day against the competition and the real world): `scripts/radar.sh pull` shows the COMMON section (all projects) and every channel's section from Drive `My Drive/Radar/` (Gemini's daily Doc, Claude's `where_we_are.md`, the daily `scorecard.csv`). Act on what fits, add a dated line under this project's notes in `radar/where_we_are.md`, then `scripts/radar.sh push`. Never write personal details there.
 - The owner (Kishore) works **only from an Android phone**: GitHub app, Claude app, Termux, SSH to a VPS. Batches and
   every instruction must work in the Claude chat on a phone.
 - **Engine:** scheduled Claude Code cloud sessions, no paid API, sharing the usage limit with video work. Since
