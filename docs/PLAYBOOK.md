@@ -89,6 +89,10 @@ Four traits for every reply, from the owner's document:
   > help a small channel like ours a lot.
   Same guardrails as a subscribe invitation (§2.5): genuine viewers only, at most once per viewer, worded fresh.
   *Why:* a new channel grows from its first viewers telling others; a warm named pointer is what a person would type.
+- **Film folders (mapped 2026-12-11).** The film repo is public: read it with a plain `git clone`
+  (`add_repo` gives read access only). Each video id is written in its film's `youtube/package.md` or in
+  `films/shorts_upload.md`. Shorts map to their parent film's folder, whose `claims.csv` they draw on. The Potomac
+  film (`l_C3iosfGrY`) wasn't in the repo yet, so it was mapped by its title to `films/potomac-midair`.
 
 ### 2.3 Every channel
 - **Length:** most replies 1–3 sentences. Experts and corrections may run to ~80 words. Jokes: 1–2 sentences.
