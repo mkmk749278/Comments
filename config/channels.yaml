@@ -30,3 +30,15 @@ channels:
     film_dirs: [films]
     reply_language: en            # English always, simple international English (PLAYBOOK §2.2a)
     voice: docs/PLAYBOOK.md#22a-the-mechanical-paradox
+  # Margin of Error (@marginoferrorfilmstv). Switched on 2026-12-11 (owner: "Post replies… the first comment for our
+  # margin of error channel"); whoami read the id from its own sign-in. A global channel aimed mainly at top-tier
+  # countries: no personal name, the channel "we" it already used by hand, plain hand-typed English (PLAYBOOK §2.2b).
+  # Secret YT_REFRESH_TOKEN_MARGINOFERROR.
+  marginoferror:
+    name: Margin of Error
+    handle: "@marginoferrorfilmstv"
+    channel_id: UCkkDvg90jWSMBRVLZrfNmHw
+    film_repo: mkmk749278/Margin-of-Error
+    film_dirs: [films]
+    reply_language: en
+    voice: docs/PLAYBOOK.md#22b-margin-of-error
