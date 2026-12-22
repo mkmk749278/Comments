@@ -1,6 +1,11 @@
 # YouTube video id -> film folder in the channel's film repo (CLAUDE.md, PLAYBOOK §5.1).
 # `scripts/yt.py videos` adds new uploads with film: null; the session maps them by title.
 videos:
+  -R6mOrbxQY4:
+    channel: marginoferror
+    film: films/potomac-midair
+    published: '2026-12-20'
+    title: 'Potomac Midair: 3 More Black Hawks Had the Same 100-Foot Altimeter Error'
   0BgAi3dGfl0:
     channel: bepracticalwithkishore
     film: projects/phwr-700
@@ -148,6 +153,11 @@ videos:
     film: projects/phwr-700
     published: '2026-12-04'
     title: 'A Reactor Leaked. India Replaced Every Tube. #shorts'
+  YpnbEwYiKhE:
+    channel: marginoferror
+    film: films/potomac-midair
+    published: '2026-12-21'
+    title: 'Potomac Midair: 260 of 523 Helicopter Flights Went Above Route 4''s Limit'
   ZLXYduA_g78:
     channel: bepracticalwithkishore
     film: projects/brahmos-3d
@@ -199,6 +209,11 @@ videos:
     film: null
     published: '2026-11-30'
     title: 5-Minute Scalping Was No Better Than a Coin Flip
+  kX50oyVTE3k:
+    channel: marginoferror
+    film: films/potomac-midair
+    published: '2026-12-20'
+    title: 'Potomac Midair: The 2023 Request to Slow Reagan National''s Arrivals'
   l9nOQn7FHiA:
     channel: bepracticalwithkishore
     film: projects/carrier-catapult
