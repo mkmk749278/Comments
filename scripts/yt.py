@@ -487,7 +487,7 @@ def cmd_edit(args) -> int:
     header = HANDLED.read_text(encoding="utf-8").splitlines(keepends=True)[0]  # keep its line ending
     with HANDLED.open("w", newline="", encoding="utf-8") as f:
         f.write(header)
-        csv.DictWriter(f, fieldnames=HANDLED_FIELDS).writerows(rows)
+        csv.DictWriter(f, fieldnames=HANDLED_FIELDS, lineterminator="\n").writerows(rows)
     print(f"edited {args.reply}")
     return 0
 

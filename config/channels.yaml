@@ -8,28 +8,27 @@ channels:
     film_dirs: [projects]
     reply_language: match         # match the commenter: te / Tenglish / en (owner, 2026-10-29; PLAYBOOK §2.2)
     voice: docs/PLAYBOOK.md#22-be-practical-with-kishore
-  # Be Practical with Kishore Telugu (owner, 2026-11-12: "We have two channels English and Telugu"). Its own channel
-  # and sign-in, the same Kishore voice; replies in the commenter's language, Telugu script for Telugu (PLAYBOOK §2.2).
-  # Secret YT_REFRESH_TOKEN_BEPRACTICALWITHKISHORETELUGU (docs/SETUP.md step 4).
+  # Lumin Futures, renamed by the owner from Be Practical with Kishore Telugu (2026-12-24; PLAYBOOK §2.2c, §7.1). Same
+  # channel id; the key keeps its old name because the secret YT_REFRESH_TOKEN_BEPRACTICALWITHKISHORETELUGU uses it.
   bepracticalwithkishoretelugu:
-    name: Be Practical with Kishore Telugu
-    handle: "@bepracticalwithkishore-telugu"
+    name: Lumin Futures
+    handle: "@luminfutures"
     channel_id: UCmSfdF9JQ92U8u4whJZ5kEg
-    film_repo: mkmk749278/Be-Practical-with-Kishore
-    film_dirs: [projects]
-    reply_language: match
-    voice: docs/PLAYBOOK.md#22-be-practical-with-kishore
-  # The Mechanical Paradox (owner, 2026-11-03). This is the channel once called Built on Bharat, renamed by the owner
-  # (2026-11-04): same id, new name and voice. There is no Built on Bharat channel any more (PLAYBOOK §7.1).
-  # Secret YT_REFRESH_TOKEN_THEMECHANICALPARADOX (docs/SETUP.md step 4).
+    film_repo: mkmk749278/lumin-studio
+    film_dirs: [episodes]
+    reply_language: en
+    voice: docs/PLAYBOOK.md#22c-lumin-futures
+  # The Itemized Bill, renamed by the owner from The Mechanical Paradox (2026-12-24; before that Built on Bharat;
+  # PLAYBOOK §2.2a, §7.1). Same channel id; the key keeps its old name because the secret
+  # YT_REFRESH_TOKEN_THEMECHANICALPARADOX uses it. The film repo kept its old name too.
   themechanicalparadox:
-    name: The Mechanical Paradox
-    handle: "@themechanicalparadox"
+    name: The Itemized Bill
+    handle: "@theitemizedbill"
     channel_id: UCgmnU_XgFuGD2MejCDmAnbA
     film_repo: mkmk749278/The-Mechanical-Paradox
     film_dirs: [films]
-    reply_language: en            # English always, simple international English (PLAYBOOK §2.2a)
-    voice: docs/PLAYBOOK.md#22a-the-mechanical-paradox
+    reply_language: en            # English always, plain American English (PLAYBOOK §2.2a)
+    voice: docs/PLAYBOOK.md#22a-the-itemized-bill
   # Margin of Error (@marginoferrorfilmstv). Switched on 2026-12-11 (owner: "Post replies… the first comment for our
   # margin of error channel"); whoami read the id from its own sign-in. A global channel aimed mainly at top-tier
   # countries: no personal name, the channel "we" it already used by hand, plain hand-typed English (PLAYBOOK §2.2b).
