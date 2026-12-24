@@ -396,6 +396,11 @@ are actually not that much late"; then: "that was yesterday comment, we need to 
 sorry line. Posted after 12 am IST today → no sorry. On 2026-11-23 @MrPoornakumar's 4:22 am IST comment rightly lost its
 sorry, and @Blixey-r9z's 3:52 pm IST comment from 22 Nov got it back. *Why:* regulars notice a gap; a real person says sorry once and moves on, a bot never does.
 
+**Called a liar? Open with the fact, not a promise (owner, 2026-12-24: "Remove that promise thing. Use fact instead").**
+On @yiminwu7549's "Fake news. Stop lying!" the draft began "Not fake, I promise 🙂". The reply he approved began with the
+film's main fact ("In 2025 HAL itself decided that all 83 jets in the first order would fly with the Israeli radar…"),
+then gave our radar its pride. *Why:* a promise asks a doubter to trust us; a fact gives them something to check.
+
 ## 3. The comment types
 
 Every comment gets one type. The type decides the action.
