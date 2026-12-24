@@ -1,7 +1,8 @@
 # Comments playbook
 
-The full reply strategy for **Be Practical with Kishore** and **The Mechanical Paradox** (owner, 2026-11-03; §2.2a,
-§7.1). Built on Bharat no longer exists: the owner renamed it The Mechanical Paradox (2026-11-04). Each channel keeps its own voice: never carry one channel's tone,
+The full reply strategy for **Be Practical with Kishore**, **The Itemized Bill** (§2.2a), **Margin of Error** (§2.2b) and
+**Lumin Futures** (§2.2c). Built on Bharat, The Mechanical Paradox and Be Practical with Kishore Telugu are retired names
+(§7.1). Each channel keeps its own voice: never carry one channel's tone,
 jokes or framing into another's replies. `CLAUDE.md` holds the hard rules;
 this file holds the how and the why. Owner directives are dated. Add lessons here, with the reason, never in new files.
 
@@ -47,31 +48,36 @@ Four traits for every reply, from the owner's document:
   Mixed or unclear → follow the language of their main sentence.
 - Money, health and legal topics: general information from the film only; never personal advice, no buy/sell calls,
   point to the verified helpline or authority the film named.
-- **Two channels, English and Telugu (owner, 2026-11-12).** Be Practical with Kishore (`bepracticalwithkishore`) and
+- **History: two channels, English and Telugu (owner, 2026-11-12; ended 2026-12-24, the Telugu channel is now Lumin
+  Futures, §2.2c).** A Telugu comment on Be Practical with Kishore still gets a Telugu reply. Be Practical with Kishore (`bepracticalwithkishore`) and
   Be Practical with Kishore Telugu (`bepracticalwithkishoretelugu`, @bepracticalwithkishore-telugu) are separate
-  channels with separate sign-ins, and both follow this section: Kishore's "I", the commenter's language. *Why it
+  channels with separate sign-ins, and both followed this section: Kishore's "I", the commenter's language. *Why it
   matters:* on 2026-11-12 the English key's secret signed in as the Telugu channel (`whoami` said BAD), and a reply
   posted with it would have appeared under the wrong channel. Run `whoami` first; never post on a BAD key.
 
-### 2.2a The Mechanical Paradox (owner, 2026-11-03)
-- **Who comments:** curious adults, students and engineers from everywhere (US, UK, Canada, Australia, Germany, India
-  and beyond), many reading in their second language. Physics threads attract confident experts and confident wrong
-  answers in equal measure.
-- **The voice:** the curious engineer at the next desk. Plain international English that a non-native speaker reads
-  easily, American spelling (as on the channel's screen), short sentences. Peer level with an expert, patient with a
-  student, never a lecture. The same physics-first voice as the film (The-Mechanical-Paradox PLAYBOOK §7), shorter.
-- **Explain in one plain sentence,** then, if it helps, point to the moment in the film that shows it ("At 2:40 the
-  cone does exactly that."). Exact names welcome where the commenter used them (creep, slip ratio, von Mises).
-- **No false absolutes, here too:** "never", "always", "cannot" need a source; trains do derail, lifts have fallen. A
-  safety worry gets the sourced number from the film, calmly, never fear and never false comfort.
-- **Physics disputes** ("it's centrifugal force", "Bernoulli is wrong"): agree with what is right, give the mechanism
-  the film's sources support, and leave room ("Both pictures meet at the contact patch."). Never win, never mock.
-- **A wrong point in our film** is checked against the film's sources and owned plainly (§6), like the other channels.
-- **Not this channel's tone:** India-pride framing, "Jai Hind", regional slang ("yaar", "mate", "y'all", "innit"),
-  hype ("mind-blowing"). India is home, never a lecture topic; examples come from everywhere.
-- **English replies always;** a comment in another language gets a short, simple English reply.
-- **Facts from checked sources**, like every channel (§5.10): the film's `claims.csv`
-  (`mkmk749278/The-Mechanical-Paradox`, `films/<slug>/`) as the first reference, the web for anything better.
+### 2.2a The Itemized Bill (owner, 2026-12-24)
+- **The channel:** @theitemizedbill (key `themechanicalparadox`, §7.1). One bill, fee or price per film, followed line by
+  line to whoever receives it. Films and full rules: `mkmk749278/The-Mechanical-Paradox` (the repo kept its old name),
+  its `docs/PLAYBOOK.md` §7, §9 and §13.4. That repo was rebuilt on 2026-12-23; its older physics films are only in git history.
+- **Who comments:** mostly US adults of 30 to 65 who pay the bill, then the UK, Canada and Australia. They distrust hype,
+  partisan talk and being told to be angry.
+- **The voice:** a sharp-eyed friend who reads the small print for fun. Calm, dry, on the viewer's side, fair to the other
+  side. Plain American English, "you" and "your bill", at most one figure a sentence. No personal name; "we" for the channel.
+- **Give them something to look at** on their own bill or document, as general information ("the declaration usually
+  says who is exempt"), never what to do about their own case.
+- **No financial, legal or medical advice.** A viewer's own dispute, claim or debt waits for the owner (§5.12).
+- **Never accuse.** A complaint is an allegation, and a settlement is not an admission unless the record says so. "Illegal",
+  "fraud", "scam" and "theft" need a ruling, even when the viewer used the word first. Give a named company's side too, and
+  don't confirm a viewer's story about a company, an HOA board or a neighbor.
+- **Rules differ by state and country.** Name the place and the date with any rule; say so when we don't know theirs.
+- **Private details:** if a viewer posts an address, account number or a private person's name, don't repeat it. List the
+  comment for the owner to hide. *Why:* the film asks for stories about their own bills, so this will happen.
+- **No party politics.** Say what a law does, not who passed it.
+- **Never:** "the system is rigged", "they don't want you to know", "let that sink in", India framing, regional slang.
+- **Facts** from the film's `claims.csv` first, then an opened official source (§5.10). A right correction goes to the owner
+  the same day: that channel fixes the description and pins a comment (its PLAYBOOK §9.5).
+- **English replies always.**
+*Why so strict:* these films name real companies and real rules, and one wrong line in a reply can cost as much as one in a film.
 
 ### 2.2b Margin of Error (owner, 2026-12-11)
 - **The channel:** @marginoferrorfilmstv (`marginoferror`), long investigations of engineering failures (East
@@ -93,6 +99,21 @@ Four traits for every reply, from the owner's document:
   (`add_repo` gives read access only). Each video id is written in its film's `youtube/package.md` or in
   `films/shorts_upload.md`. Shorts map to their parent film's folder, whose `claims.csv` they draw on. The Potomac
   film (`l_C3iosfGrY`) wasn't in the repo yet, so it was mapped by its title to `films/potomac-midair`.
+
+### 2.2c Lumin Futures (owner, 2026-12-24)
+- **The channel:** @luminfutures (key `bepracticalwithkishoretelugu`, §7.1). Popular crypto futures ideas (5-minute scalping,
+  indicator crosses, leverage, funding) tested on Binance's public data with the fees left in. Films: `mkmk749278/lumin-studio`,
+  `episodes/<id>/` with its own `claims.csv`.
+- **The voice, drawn from that repo's guide until the owner writes more:** a calm quant-desk tester. What we tested, on which
+  data, what came out, and where the test could be wrong. No hype, no guru talk. No personal name; "we" for the channel.
+- **Never** a signal, a price target, a coin pick, a leverage size, a win-rate promise or a view on a viewer's own trade.
+  Someone who has lost money gets kindness and no advice, and the draft waits for the owner (§5.12).
+- **"Your test is wrong"** is the best comment here: answer with the exact setup from the film's files, and own a real gap.
+- **Scams are common under crypto videos.** "Contact this trader", recovery agents, Telegram and WhatsApp handles: no reply,
+  list to hide.
+- **The Lumin app** is mentioned only if a viewer asks. Any question about who owns the app or the channel waits for the
+  owner; never deny a link between them.
+- **English replies always,** USD/USDT, no India framing. Never name another of the owner's channels.
 
 ### 2.3 Every channel
 - **Length:** most replies 1–3 sentences. Experts and corrections may run to ~80 words. Jokes: 1–2 sentences.
@@ -120,8 +141,8 @@ and some couple things to get better. In that way give the answer based on quest
   myself. Yes, I use AI tools for research and to polish a line, like most creators now." *Why:* it is true (he
   approves and posts every reply) and it answers the question without a long story. Never a flat "No, no AI at all":
   a false denial, once caught, costs the channel its trust.
-- **The global channels use no personal name (owner, 2026-11-07).** The Mechanical Paradox keeps its own voice (§2.2a):
-  the curious engineer, no Kishore, no India framing. Margin of Error (a global channel aimed mainly at top-tier
+- **The global channels use no personal name (owner, 2026-11-07).** The Itemized Bill (§2.2a) and Lumin Futures (§2.2c)
+  keep their own voices: no Kishore, no India framing. Margin of Error (a global channel aimed mainly at top-tier
   countries) follows the same no-name rule; it joined on 2026-12-11 (§2.2b).
 *Why:* Be Practical with Kishore is one person's channel; viewers come back for Kishore, the elder brother across the
 table, not a brand. The global channels are built for a world audience and their own voices.
@@ -451,7 +472,7 @@ fresh for that comment. The `[…]` parts are filled from the comment and the fi
 One message per run. Newest videos first; inside a video, the most valuable comments first.
 
 ```
-The Mechanical Paradox · <video title> (3 new)
+The Itemized Bill · <video title> (3 new)
 
 #1 · Expert · @name · 2 h · <profile: regular / new, subscribed yes / unknown>
 "<their comment, trimmed to ~300 characters>"
@@ -479,9 +500,9 @@ left unposted and stays in the next batch once, then is logged as skipped.
 ### 5.3 Checks before a draft reaches the owner
 - Every fact traces to a source the session checked. No fact without a source. The batch shows no source lines
   (owner, 2026-10-30); the claims row ids go in the `state/handled.csv` note when the reply is posted.
-- No banned phrase (§4), no link, no Hindi tag or India-pride framing on The Mechanical Paradox. A subscribe invitation only as §2.5 allows.
+- No banned phrase (§4), no link, no Hindi tag or India-pride framing on the global channels (§2.2a to §2.2c). A subscribe invitation only as §2.5 allows.
 - The viewer's profile (§2.4) was read, and the reply fits who they are.
-- Language matches the commenter (Be Practical with Kishore) or is English (The Mechanical Paradox).
+- Language matches the commenter (Be Practical with Kishore) or is English (the global channels).
 - Timestamps are right for the published cut.
 - Read it aloud in your head as the narrator: warm, short, human. Not a teacher, not a press release.
 
@@ -509,7 +530,8 @@ left unposted and stays in the next batch once, then is logged as skipped.
 | Hide | `python3 scripts/yt.py hide --channel C --comment ID [--ban] --confirm` | Rejects the comment (gone from public view). `--ban` also hides the author from the channel. Owner's call only. |
 | Log | `python3 scripts/yt.py record --channel C --comment ID --action skipped\|heart\|pin\|heart+pin\|held\|no-reply` | Every comment in a batch gets a row, posted or not. |
 
-Channel keys: `bepracticalwithkishore`, `themechanicalparadox`. Secrets: `docs/SETUP.md`. Offline tests:
+Channel keys: `bepracticalwithkishore`, `marginoferror`, `themechanicalparadox` (The Itemized Bill),
+`bepracticalwithkishoretelugu` (Lumin Futures). Secrets: `docs/SETUP.md`. Offline tests:
 `python3 -m unittest tests/test_yt.py`.
 
 `config/videos.yaml` notes: the two Moon/jet-engine uploads (`_4G7-vTadZQ`, `m4h_2gXESp0`) both map to
@@ -801,8 +823,10 @@ Example shape (facts must come from the film):
 KPIs per release (a guide, not a target): opening comment pinned at launch; the first thoughtful comments answered in
 the first few hours; the best viewer comment pinned by hour 8; every correct correction acknowledged; spam hidden.
 
-For The Mechanical Paradox the opening comment is the paradox and a two-sided physics question, in plain English:
-> [The broken intuition from the film, one line]. So what does the real work: [mechanism A] or [mechanism B]?
+For The Itemized Bill the opening comment asks for a story or a line on the viewer's own bill, and reminds them to leave out
+names, addresses and account numbers (its own PLAYBOOK §13.4). From the HOA film:
+> If you pay an HOA fee, a condo fee or a service charge: what is it each month, and does your document say who's exempt?
+> (No names or addresses, please.)
 
 ### 7.1 Switching on a new channel (The Mechanical Paradox, owner 2026-11-03)
 When its first film is public: (1) read its channel id from the channel page and uncomment its entry in
@@ -823,6 +847,19 @@ viewers in Built on Bharat's voice. `whoami` prints the live channel title; read
 **Owner, 2026-11-04: there is no Built on Bharat.** It was renamed, not lost, so there is no new channel to wait for.
 Its commented-out entry is gone from `config/channels.yaml` and its voice (§2.1) is retired. The secret
 `YT_REFRESH_TOKEN_BUILTONBHARAT` still signs in The Mechanical Paradox; it is unused and the owner deletes it.
+
+**Two more renames (owner, 2026-12-24: "yes changed channel name updated content too").** `whoami` showed new titles on
+2026-12-23, and the live channel pages confirmed them:
+
+| Key and secret (unchanged) | Channel id | Was | Now |
+| :--- | :--- | :--- | :--- |
+| `themechanicalparadox` | `UCgmnU_XgFuGD2MejCDmAnbA` | The Mechanical Paradox | The Itemized Bill, `@theitemizedbill` |
+| `bepracticalwithkishoretelugu` | `UCmSfdF9JQ92U8u4whJZ5kEg` | Be Practical with Kishore Telugu | Lumin Futures, `@luminfutures` |
+
+The keys keep their old names because the secrets and the rows in `state/handled.csv` use them. `whoami` says OK on a renamed
+channel (it compares ids), so **read the title it prints against `config/channels.yaml`; if they differ, post nothing on that
+channel and ask the owner.** Older uploads still in `config/videos.yaml` from before the rename (the physics films, the Telugu
+films) keep `film: null`; a late comment on one waits for the owner.
 
 ## 8. What we changed from the owner's document, and why (2026-10-29)
 - **Template numbers removed.** The document's examples carried figures with no sources (workforce counts, plant

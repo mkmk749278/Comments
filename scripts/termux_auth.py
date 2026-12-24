@@ -26,10 +26,10 @@ import urllib.request
 CHANNELS = {  # key (config/channels.yaml) -> (channel id, label); secret = YT_REFRESH_TOKEN_<KEY IN CAPS>
     # Google's account chooser may still show this channel's old name, Giggle Patch (owner, 2026-10-29).
     "bepracticalwithkishore": ("UCPn8z0XQ2ykv3Rt_Oexn9wQ", "Be Practical with Kishore (old name: Giggle Patch)"),
-    # The Telugu channel, its own sign-in (owner, 2026-11-12). Don't pick it for the key above.
-    "bepracticalwithkishoretelugu": ("UCmSfdF9JQ92U8u4whJZ5kEg", "Be Practical with Kishore Telugu (@bepracticalwithkishore-telugu)"),
-    # This channel id was Built on Bharat's; renamed The Mechanical Paradox by 2026-11-04 (PLAYBOOK §7.1).
-    "themechanicalparadox": ("UCgmnU_XgFuGD2MejCDmAnbA", "The Mechanical Paradox (old name: Built on Bharat)"),
+    # Lumin Futures, renamed from Be Practical with Kishore Telugu (2026-12-24); the key keeps its old name.
+    "bepracticalwithkishoretelugu": ("UCmSfdF9JQ92U8u4whJZ5kEg", "Lumin Futures (old name: Be Practical with Kishore Telugu)"),
+    # The Itemized Bill, renamed from The Mechanical Paradox (2026-12-24, PLAYBOOK §7.1); the key keeps its old name.
+    "themechanicalparadox": ("UCgmnU_XgFuGD2MejCDmAnbA", "The Itemized Bill (old name: The Mechanical Paradox)"),
 }
 # yt-analytics.readonly added 2026-12-02 (owner): impressions, CTR and retention for the film sessions.
 SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly"
